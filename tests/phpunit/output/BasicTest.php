@@ -2,7 +2,6 @@
 
 namespace Capiunto\Test;
 
-use HamcrestPHPUnitIntegration;
 use MediaWiki\Extension\Scribunto\Engines\LuaCommon\LuaEngine;
 use MediaWiki\Extension\Scribunto\Tests\Engines\LuaCommon\LuaEngineTestBase;
 
@@ -15,8 +14,6 @@ use MediaWiki\Extension\Scribunto\Tests\Engines\LuaCommon\LuaEngineTestBase;
  * @coversNothing Covers lua code
  */
 class BasicTest extends LuaEngineTestBase {
-	use HamcrestPHPUnitIntegration;
-
 	public static function provideLuaData(): array {
 		// We need this to override the defaults in LuaEngineTestBase
 		return [
@@ -42,20 +39,10 @@ class BasicTest extends LuaEngineTestBase {
 			$interpreter->loadString( $lua, 'Basic infobox integration test' )
 		);
 
-		$this->assertThatHamcrest(
-			"Basic infobox integration test didn't create expected html",
+		$this->assertStringContainsString(
+			'<table class="mw-capiunto-infobox" cellspacing="3"><tr><th ',
 			$box,
-			is(
-				htmlPiece(
-					havingChild(
-						both(
-							tagMatchingOutline( '<table class="mw-capiunto-infobox"/>' )
-						)->andAlso(
-							havingChild( withTagName( 'th' ) )
-						)
-					)
-				)
-			)
+			"Basic infobox integration test didn't create expected html"
 		);
 	}
 
